@@ -1,12 +1,3 @@
-/* ==========================================================
-   Ficha Ordem Paranormal: lógica da página (app.js)
-   criado por: DiogoSk
-
-   Uso: deixe este arquivo na mesma pasta do index.html e abra o
-   index.html no navegador. As fichas ficam no localStorage.
-   Itens marcados com [conferir] vêm de memória e não estavam nos
-   resumos do livro v1.3 usados no projeto.
-   ========================================================== */
 (function () {
 'use strict';
 
@@ -215,9 +206,8 @@ const GRAUS = { 0: 'Leigo', 5: 'Treinado', 10: 'Veterano', 15: 'Expert' };
 /* ==========================================================
    ESTADO
    ========================================================== */
-const STORE = 'ficha-op-v1';      /* formato antigo: uma ficha só */
-const LIB = 'fichas-op-v2';       /* lista de fichas: { atual, fichas: [{ id, atualizado, dados }] } */
-
+const STORE = 'ficha-op-v1';     
+const LIB = 'fichas-op-v2';       
 function novoEstado() {
   return {
     id: novoId(), exemplo: false, nome: '', idade: '', aparencia: '', personalidade: '', historia: '', objetivo: '', medo: '',
@@ -284,7 +274,7 @@ function normalizar(o) {
 
 let state;
 let tema = 'dark';
-try { if (localStorage.getItem('tema-op') === 'light') tema = 'light'; } catch (e) { /* sem armazenamento */ }
+try { if (localStorage.getItem('tema-op') === 'light') tema = 'light'; } catch (e) { 
 function aplicarTema() { document.documentElement.setAttribute('data-theme', tema); }
 aplicarTema();
 
@@ -309,7 +299,6 @@ function escreverBiblioteca(b) {
 }
 function abrirRegistro(reg) { return normalizar(Object.assign({}, reg.dados, { id: reg.id })); }
 
-/* salva (ou atualiza) a ficha aberta na lista */
 function gravar() {
   const b = lerBiblioteca();
   const reg = { id: state.id, atualizado: Date.now(), dados: state };
@@ -319,7 +308,6 @@ function gravar() {
   ui.salvo = escreverBiblioteca(b);
 }
 
-/* ficha que abre ao entrar: a última aberta; migra a ficha única do formato antigo */
 function carregarInicial() {
   const b = lerBiblioteca();
   if (b.fichas.length) {
@@ -353,7 +341,6 @@ function derivar(s) {
   if (s.trilha >= 0 && TRILHAS[s.trilha].classe !== s.classe) s.trilha = -1;
   if (s.classe !== 1) s.perito = [null, null];
 
-  /* atributos: distribuição + aumentos de NEX */
   const attr = s.base.slice();
   const incPend = [];
   [20, 50, 80, 95].forEach(m => {
@@ -1160,7 +1147,7 @@ function render() {
   if (foco) { const el = document.getElementById(foco); if (el) { try { el.focus({ preventScroll: true }); } catch (e) { /* ok */ } } }
   window.scrollTo(0, rolagem);
 }
-function renderLeve() {            /* digitação em campos de texto: só o topo */
+function renderLeve() {           
   const d = derivar(state);
   renderTopo(d);
 }
